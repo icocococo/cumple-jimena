@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños, Jimena Nicole! ✨</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Poppins y Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Canvas Confetti para efectos de celebración -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Tone.js para melodía de cumpleaños sintetizada (sin URLs externas) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            gold: '#F5B041',
+            rosepop: '#FF6B9D',
+            lavenderglow: '#A855F7',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Fondo degradado animado alegre y moderno */
+    body {
+      background: linear-gradient(-45deg, #ffe4ec, #f3e8ff, #fef3c7, #fce7f3, #e0e7ff);
+      background-size: 400% 400%;
+      animation: gradientBG 16s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glassmorphism refinado */
+    .glass {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 12px 35px rgba(168, 85, 247, 0.12);
+    }
+
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px rgba(255, 107, 157, 0.18);
+    }
+
+    /* Globos flotantes de fondo */
+    .balloon-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.08));
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      width: 1.5px;
+      height: 26px;
+      background: rgba(100, 100, 100, 0.35);
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(-4deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% {
+        transform: translateY(-120vh) rotate(6deg);
+        opacity: 0;
+      }
+    }
+
+    /* Título animado con brillo */
+    .shimmer-text {
+      background: linear-gradient(90deg, #ec4899, #8b5cf6, #f59e0b, #ec4899);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 300% center; }
+    }
+
+    /* Efecto 3D Flip para tarjetas de razones */
+    .flip-card {
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-card-inner,
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Efecto Polaroid */
+    .polaroid {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 22px 40px rgba(139, 92, 246, 0.22);
+      z-index: 10;
+    }
+
+    /* Sobre interactivo de la carta */
+    .envelope-wrapper {
+      perspective: 1200px;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+    }
+
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .letter-paper {
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+      transform: translateY(0) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope.open .letter-paper {
+      transform: translateY(-20px) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Flama de las velitas del pastel */
+    .flame {
+      width: 14px;
+      height: 22px;
+      background: radial-gradient(ellipse at bottom, #fff7ad 0%, #facc15 35%, #f97316 80%, transparent 100%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.9), 0 0 26px rgba(249, 115, 22, 0.6);
+      animation: flicker 0.18s infinite alternate;
+      transform-origin: bottom center;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.1) rotate(3deg); }
+    }
+
+    .candle-off .flame {
+      opacity: 0;
+      transform: scale(0.1);
+      pointer-events: none;
+    }
+
+    /* Humo al apagar la velita */
+    .smoke {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: rgba(148, 163, 184, 0.7);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.puff {
+      animation: smokeRise 1.2s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translate(-50%, 0) scale(0.6); }
+      50% { opacity: 0.5; transform: translate(-40%, -22px) scale(1.5); }
+      100% { opacity: 0; transform: translate(-65%, -45px) scale(2.4); }
+    }
+
+    /* Animación sutil flotante */
+    .animate-float {
+      animation: gentleFloat 3.5s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-pink-300 selection:text-white">
+
+  <!-- Contenedor de globos flotantes -->
+  <div class="balloon-container" id="balloonContainer" aria-hidden="true"></div>
+
+  <!-- Barra superior discreta -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between glass rounded-full px-5 py-2.5">
+      <a href="#inicio" class="font-serif font-bold text-lg bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-transparent">
+        ✨ Para <span class="friend-name-inline">Jimena Nicole</span>
+      </a>
+      <nav class="hidden sm:flex items-center gap-5 text-sm font-medium text-slate-700">
+        <a href="#recuerdos" class="hover:text-pink-600 transition">Recuerdos</a>
+        <a href="#razones" class="hover:text-purple-600 transition">Por qué eres top</a>
+        <a href="#carta" class="hover:text-pink-600 transition">Tu Carta</a>
+        <a href="#pastel" class="hover:text-amber-600 transition">Deseo</a>
+      </nav>
+      <button
+        onclick="openCustomizeModal()"
+        class="text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-md hover:shadow-lg hover:scale-105 transition cursor-pointer"
+      >
+        ⚙️ Personalizar
+      </button>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-24 pb-20 px-4 sm:px-6 space-y-24 sm:space-y-28">
+
+    <!-- 1. HERO SECTION -->
+    <section id="inicio" class="min-h-[82vh] flex flex-col items-center justify-center text-center max-w-4xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-semibold text-purple-700 mb-6 animate-float">
+        <span>🎉</span> Jimena Nicole Campos Chico <span>💖</span>
+      </div>
+
+      <h1 class="font-serif font-bold text-5xl sm:text-6xl md:text-7xl leading-tight shimmer-text mb-4">
+        ¡Feliz Cumpleaños,<br />
+        <span id="heroFriendName">Jimena Nicole</span>!
+      </h1>
+
+      <p class="text-base sm:text-lg md:text-xl text-slate-700 max-w-2xl mx-auto font-normal leading-relaxed mb-8">
+        Hoy el universo está de fiesta porque cumples un año más de vida llenando todo de risas, luz y locuras inolvidables. Prepárate porque esta página es solo para ti ✨
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button
+          onclick="launchBigConfetti()"
+          class="px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-amber-400 text-white font-bold text-base shadow-xl hover:shadow-pink-400/50 hover:scale-105 active:scale-95 transition flex items-center gap-2 cursor-pointer"
+        >
+          🎊 ¡Lanzar más confeti!
+        </button>
+        <a
+          href="#recuerdos"
+          class="px-7 py-3.5 rounded-full glass-strong text-purple-700 font-semibold text-base hover:bg-white hover:scale-105 active:scale-95 transition"
+        >
+          Ver nuestros recuerdos 💫
+        </a>
+      </div>
+
+      <!-- 2. TARJETA ESPECIAL DE CELEBRACIÓN -->
+      <div class="mt-14 w-full max-w-3xl glass-strong rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-pink-300/30 blur-xl"></div>
+        <div class="absolute -bottom-6 -left-6 w-24 h-24 rounded-full bg-purple-300/30 blur-xl"></div>
+
+        <p class="text-xs uppercase tracking-widest font-bold text-pink-500 mb-2">Mensaje Especial de Hoy</p>
+        <p id="mainCelebrationMsg" class="font-serif italic text-xl sm:text-2xl text-slate-800 leading-relaxed mb-6">
+          “Gracias por ser mi cómplice de aventuras, mi terapeuta gratuita y mi persona favorita. ¡Que este nuevo año te traiga todo lo bonito que mereces!”
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto">
+          <div class="rounded-2xl bg-white/70 p-3 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-extrabold text-pink-500" id="statLevel">100%</div>
+            <div class="text-[11px] sm:text-xs font-medium text-slate-600">Icónica</div>
+          </div>
+          <div class="rounded-2xl bg-white/70 p-3 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-extrabold text-purple-500">∞</div>
+            <div class="text-[11px] sm:text-xs font-medium text-slate-600">Risas juntos</div>
+          </div>
+          <div class="rounded-2xl bg-white/70 p-3 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-500">365</div>
+            <div class="text-[11px] sm:text-xs font-medium text-slate-600">Días para brillar</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GALERÍA DE RECUERDOS ESTILO POLAROID -->
+    <section id="recuerdos" class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="px-4 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold uppercase tracking-wider">Galería Polaroid</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-5xl text-slate-800 mt-3">
+          Nuestros Recuerdos Favoritos 📸
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Toca cualquier Polaroid para descubrir un mensaje secreto 💌
+        </p>
+      </div>
+
+      <div id="polaroidGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 px-2">
+        <!-- Generado dinámicamente con JS para permitir interacción modal -->
+      </div>
+    </section>
+
+    <!-- 4. RAZONES POR LAS QUE ERES LA MEJOR (TARJETAS FLIP) -->
+    <section id="razones" class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="px-4 py-1 rounded-full bg-purple-100 text-purple-600 text-xs font-bold uppercase tracking-wider">Top Tier Amistad</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-5xl text-slate-800 mt-3">
+          Razones por las que eres la mejor 👑
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Pasa el cursor o toca cada tarjeta para voltearla ✨
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Tarjeta 1 -->
+        <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front glass-strong rounded-3xl p-6 flex flex-col items-center justify-center text-center border-b-4 border-pink-400">
+              <div class="text-4xl mb-3">😂</div>
+              <h3 class="font-bold text-lg text-slate-800">Tu sentido del humor</h3>
+              <p class="text-xs text-pink-500 font-semibold mt-2">Toca para ver →</p>
+            </div>
+            <div class="flip-back rounded-3xl p-6 bg-gradient-to-br from-pink-500 to-rose-400 text-white flex flex-col items-center justify-center text-center shadow-xl">
+              <p class="text-sm sm:text-base font-medium leading-relaxed">
+                “Nadie logra hacerme reír hasta llorar con solo una mirada o un audio de 4 minutos como tú. ¡Eres patrimonio de la humanidad!”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front glass-strong rounded-3xl p-6 flex flex-col items-center justify-center text-center border-b-4 border-purple-400">
+              <div class="text-4xl mb-3">🫶</div>
+              <h3 class="font-bold text-lg text-slate-800">Tu corazón enorme</h3>
+              <p class="text-xs text-purple-500 font-semibold mt-2">Toca para ver →</p>
+            </div>
+            <div class="flip-back rounded-3xl p-6 bg-gradient-to-br from-purple-500 to-indigo-500 text-white flex flex-col items-center justify-center text-center shadow-xl">
+              <p class="text-sm sm:text-base font-medium leading-relaxed">
+                “Siempre sabes cómo escuchar sin juzgar y dar los mejores consejos (aunque a veces no te haga caso a la primera 🤭).”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3 -->
+        <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front glass-strong rounded-3xl p-6 flex flex-col items-center justify-center text-center border-b-4 border-amber-400">
+              <div class="text-4xl mb-3">✨</div>
+              <h3 class="font-bold text-lg text-slate-800">Tu vibra imparable</h3>
+              <p class="text-xs text-amber-600 font-semibold mt-2">Toca para ver →</p>
+            </div>
+            <div class="flip-back rounded-3xl p-6 bg-gradient-to-br from-amber-400 to-orange-400 text-white flex flex-col items-center justify-center text-center shadow-xl">
+              <p class="text-sm sm:text-base font-medium leading-relaxed">
+                “Tienes el superpoder de convertir un día aburrido y cualquiera en una anécdota épica que recordaremos toda la vida.”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 4 -->
+        <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front glass-strong rounded-3xl p-6 flex flex-col items-center justify-center text-center border-b-4 border-fuchsia-400">
+              <div class="text-4xl mb-3">☕</div>
+              <h3 class="font-bold text-lg text-slate-800">La mejor cómplice de chismes</h3>
+              <p class="text-xs text-fuchsia-600 font-semibold mt-2">Toca para ver →</p>
+            </div>
+            <div class="flip-back rounded-3xl p-6 bg-gradient-to-br from-fuchsia-500 to-pink-500 text-white flex flex-col items-center justify-center text-center shadow-xl">
+              <p class="text-sm sm:text-base font-medium leading-relaxed">
+                “Nuestras charlas de ‘te cuento algo rapidito’ que terminan durando 3 horas son oficialmente mi terapia favorita.”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 5 -->
+        <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front glass-strong rounded-3xl p-6 flex flex-col items-center justify-center text-center border-b-4 border-violet-400">
+              <div class="text-4xl mb-3">🚀</div>
+              <h3 class="font-bold text-lg text-slate-800">Lo inspiradora que eres</h3>
+              <p class="text-xs text-violet-600 font-semibold mt-2">Toca para ver →</p>
+            </div>
+            <div class="flip-back rounded-3xl p-6 bg-gradient-to-br from-violet-500 to-purple-600 text-white flex flex-col items-center justify-center text-center shadow-xl">
+              <p class="text-sm sm:text-base font-medium leading-relaxed">
+                “Admiro demasiado tu fuerza, tu talento y la forma en la que nunca te rindes. ¡Estoy súper orgullosa/o de ti!”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 6 -->
+        <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front glass-strong rounded-3xl p-6 flex flex-col items-center justify-center text-center border-b-4 border-rose-400">
+              <div class="text-4xl mb-3">👯‍♀️</div>
+              <h3 class="font-bold text-lg text-slate-800">Tu lealtad de oro</h3>
+              <p class="text-xs text-rose-500 font-semibold mt-2">Toca para ver →</p>
+            </div>
+            <div class="flip-back rounded-3xl p-6 bg-gradient-to-br from-rose-400 to-amber-400 text-white flex flex-col items-center justify-center text-center shadow-xl">
+              <p class="text-sm sm:text-base font-medium leading-relaxed">
+                “En las buenas, en las malas y en las locuras más random: siempre estás ahí. Gracias por ser mi mejor amiga.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CARTA EN SOBRE INTERACTIVO -->
+    <section id="carta" class="max-w-3xl mx-auto text-center">
+      <div class="mb-10">
+        <span class="px-4 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold uppercase tracking-wider">Solo para tus ojos</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-5xl text-slate-800 mt-3">
+          Una Carta Especial para Ti 💌
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Haz clic en el sobre para abrirlo y leer tu dedicatoria
+        </p>
+      </div>
+
+      <div class="envelope-wrapper flex flex-col items-center justify-center">
+        <div
+          id="envelope"
+          onclick="toggleEnvelope()"
+          class="envelope relative w-full max-w-md cursor-pointer select-none mx-auto"
+        >
+          <!-- Cuerpo del sobre -->
+          <div class="relative bg-gradient-to-br from-pink-200 to-purple-200 rounded-3xl shadow-2xl border-2 border-white/80 h-60 flex items-center justify-center overflow-visible">
+            <!-- Solapa superior -->
+            <div
+              class="envelope-flap absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-pink-300 to-pink-200 rounded-t-3xl border-b-2 border-white/70 flex items-end justify-center pb-3 shadow-md"
+              style="clip-path: polygon(0 0, 100% 0, 50% 100%);"
+            >
+              <span class="text-2xl -mb-1">💖</span>
+            </div>
+
+            <!-- Sello central -->
+            <div id="envelopeHint" class="z-10 flex flex-col items-center gap-2 mt-10 transition-opacity duration-300">
+              <div class="w-14 h-14 rounded-full bg-white shadow-lg flex items-center justify-center text-2xl animate-pulse">
+                ✉️
+              </div>
+              <span class="text-sm font-semibold text-purple-800 bg-white/80 px-4 py-1 rounded-full">
+                Toca para abrir tu carta
+              </span>
+            </div>
+          </div>
+
+          <!-- Carta desplegable -->
+          <div class="letter-paper glass-strong rounded-3xl p-6 sm:p-8 text-left mt-2 border-t-4 border-pink-400 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif italic text-lg text-pink-600 font-semibold">
+                Querida <span class="friend-name-inline">Jimena Nicole</span>,
+              </span>
+              <span class="text-xl">🌷</span>
+            </div>
+            <p id="letterBody" class="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-6">
+              Hoy solo quiero recordarte lo increíble, valiosa y especial que eres, Jimena Nicole. Gracias por cada abrazo, cada risa incontenible, nuestras locuras y por estar siempre ahí en los momentos buenos y en los difíciles.
+
+              Deseo de todo corazón que este nuevo año de vida esté lleno de salud, metas cumplidas, viajes soñados, amor bonito y muchísimas razones para sonreír. ¡Nunca cambies esa vibra tan linda que te hace única!
+            </p>
+            <div class="text-right">
+              <p class="text-xs text-slate-500">Con todo mi cariño,</p>
+              <p id="letterSender" class="font-serif font-bold text-xl text-purple-600 mt-0.5">
+                Nicolas ✨
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PASTEL INTERACTIVO CON VELITAS -->
+    <section id="pastel" class="max-w-2xl mx-auto text-center">
+      <div class="glass-strong rounded-[2.5rem] p-8 sm:p-12 shadow-2xl">
+        <span class="px-4 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-bold uppercase tracking-wider">Pide un Deseo</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-slate-800 mt-3">
+          ¡Sopla las Velitas! 🎂
+        </h2>
+        <p id="cakeStatus" class="text-slate-600 mt-2 text-sm sm:text-base mb-10">
+          Haz clic en cada velita encendida para apagarla y pedir tu deseo ✨
+        </p>
+
+        <!-- Pastel hecho con CSS -->
+        <div class="relative flex flex-col items-center justify-end h-60 select-none">
+          <!-- Velitas -->
+          <div class="flex items-end justify-center gap-6 sm:gap-8 mb-0 z-20" id="candlesContainer">
+            <!-- Velita 1 -->
+            <button onclick="blowCandle(this)" aria-label="Apagar velita 1" class="candle relative flex flex-col items-center cursor-pointer group focus:outline-none">
+              <div class="smoke"></div>
+              <div class="flame mb-1"></div>
+              <div class="w-3.5 h-12 rounded-t-md bg-gradient-to-b from-pink-300 via-white to-pink-400 shadow-inner border border-white/60 group-hover:scale-105 transition"></div>
+            </button>
+            <!-- Velita 2 -->
+            <button onclick="blowCandle(this)" aria-label="Apagar velita 2" class="candle relative flex flex-col items-center cursor-pointer group focus:outline-none">
+              <div class="smoke"></div>
+              <div class="flame mb-1"></div>
+              <div class="w-3.5 h-14 rounded-t-md bg-gradient-to-b from-purple-300 via-white to-purple-400 shadow-inner border border-white/60 group-hover:scale-105 transition"></div>
+            </button>
+            <!-- Velita 3 -->
+            <button onclick="blowCandle(this)" aria-label="Apagar velita 3" class="candle relative flex flex-col items-center cursor-pointer group focus:outline-none">
+              <div class="smoke"></div>
+              <div class="flame mb-1"></div>
+              <div class="w-3.5 h-12 rounded-t-md bg-gradient-to-b from-amber-300 via-white to-amber-400 shadow-inner border border-white/60 group-hover:scale-105 transition"></div>
+            </button>
+          </div>
+
+          <!-- Piso superior del pastel -->
+          <div class="relative w-44 sm:w-52 h-16 rounded-t-2xl bg-gradient-to-r from-pink-300 via-pink-200 to-purple-300 shadow-md z-10 border-t-4 border-white">
+            <!-- Glaseado goteando -->
+            <div class="absolute top-0 left-0 right-0 flex justify-around">
+              <div class="w-6 h-5 bg-white rounded-b-full"></div>
+              <div class="w-5 h-7 bg-white rounded-b-full"></div>
+              <div class="w-6 h-4 bg-white rounded-b-full"></div>
+              <div class="w-5 h-6 bg-white rounded-b-full"></div>
+              <div class="w-6 h-5 bg-white rounded-b-full"></div>
+            </div>
+          </div>
+
+          <!-- Piso inferior del pastel -->
+          <div class="relative w-60 sm:w-72 h-20 rounded-t-2xl bg-gradient-to-r from-purple-400 via-pink-400 to-amber-300 shadow-xl border-t-4 border-white/80 flex items-center justify-center">
+            <span class="text-white font-serif italic font-semibold text-sm sm:text-base drop-shadow">
+              Happy Birthday!
+            </span>
+          </div>
+
+          <!-- Plato -->
+          <div class="w-72 sm:w-80 h-4 rounded-full bg-white shadow-lg border border-slate-100"></div>
+        </div>
+
+        <button
+          id="relightBtn"
+          onclick="relightCandles()"
+          class="hidden mt-8 px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white font-semibold text-sm shadow-lg hover:scale-105 transition cursor-pointer"
+        >
+          🔥 Volver a encender las velitas
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer con botón de personalizar -->
+    <footer class="max-w-4xl mx-auto text-center pt-8 border-t border-white/50">
+      <p class="text-sm text-slate-600 mb-3">
+        Hecho con muchísimo cariño por <strong id="footerSender" class="text-pink-600">Nicolas</strong> para celebrar la vida de <strong class="friend-name-inline text-purple-700">Jimena Nicole</strong> 💖
+      </p>
+      <button
+        onclick="openCustomizeModal()"
+        class="text-xs font-semibold text-purple-600 hover:text-pink-600 underline underline-offset-4 cursor-pointer"
+      >
+        ¿Quieres cambiar el nombre, mensajes o remitente? Personaliza esta página aquí
+      </button>
+    </footer>
+  </main>
+
+  <!-- 7. BOTÓN FLOTANTE DE MÚSICA -->
+  <button
+    id="musicBtn"
+    onclick="toggleMusic()"
+    title="Activar o pausar melodía de cumpleaños"
+    class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-2xl flex items-center justify-center text-2xl hover:scale-110 active:scale-95 transition cursor-pointer"
+  >
+    🎵
+  </button>
+
+  <!-- MODAL PARA VER MENSAJE SECRETO DE POLAROID -->
+  <div id="polaroidModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4" onclick="closePolaroidModal(event)">
+    <div class="glass-strong rounded-3xl max-w-md w-full p-5 sm:p-6 text-center shadow-2xl transform transition-all" onclick="event.stopPropagation()">
+      <div id="modalPolaroidArt" class="w-full h-72 sm:h-80 rounded-2xl overflow-hidden mb-4 shadow-inner relative flex items-center justify-center"></div>
+      <h3 id="modalPolaroidTitle" class="font-serif font-bold text-xl sm:text-2xl text-slate-800 mb-2"></h3>
+      <p id="modalPolaroidSecret" class="text-slate-700 text-sm sm:text-base leading-relaxed mb-6"></p>
+      <button
+        onclick="closePolaroidModal()"
+        class="px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white font-semibold text-sm hover:scale-105 transition cursor-pointer"
+      >
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- 8. MODAL PARA PERSONALIZAR EN VIVO -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" onclick="closeCustomizeModal(event)">
+    <div class="glass-strong rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif font-bold text-2xl text-slate-800">Personalizar Sorpresa ✨</h3>
+        <button onclick="closeCustomizeModal()" class="text-slate-500 hover:text-slate-800 text-xl cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 mb-4">
+        Edita los datos y la página se actualizará al instante. ¡No se pierde la magia!
+      </p>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-purple-700 mb-1">Nombre de tu mejor amiga</label>
+          <input id="inputName" type="text" value="Jimena Nicole" class="w-full px-4 py-2 rounded-xl bg-white/90 border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-purple-700 mb-1">Frase principal (Tarjeta de celebración)</label>
+          <textarea id="inputMainMsg" rows="2" class="w-full px-4 py-2 rounded-xl bg-white/90 border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">“Gracias por ser mi cómplice de aventuras, mi terapeuta gratuita y mi persona favorita. ¡Que este nuevo año te traiga todo lo bonito que mereces!”</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-purple-700 mb-1">Mensaje de la carta</label>
+          <textarea id="inputLetter" rows="4" class="w-full px-4 py-2 rounded-xl bg-white/90 border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">Hoy solo quiero recordarte lo increíble, valiosa y especial que eres, Jimena Nicole. Gracias por cada abrazo, cada risa incontenible, nuestras locuras y por estar siempre ahí en los momentos buenos y en los difíciles.
+
+Deseo de todo corazón que este nuevo año de vida esté lleno de salud, metas cumplidas, viajes soñados, amor bonito y muchísimas razones para sonreír. ¡Nunca cambies esa vibra tan linda que te hace única!</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-purple-700 mb-1">Tu nombre (Remitente)</label>
+          <input id="inputSender" type="text" value="Nicolas ✨" class="w-full px-4 py-2 rounded-xl bg-white/90 border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 mt-6">
+        <button onclick="closeCustomizeModal()" class="px-5 py-2 rounded-full bg-white/70 text-slate-700 text-sm font-semibold hover:bg-white cursor-pointer">
+          Cancelar
+        </button>
+        <button onclick="saveCustomizations()" class="px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white text-sm font-bold shadow-md hover:scale-105 transition cursor-pointer">
+          Guardar cambios 🎉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificación discreto -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-slate-900/85 text-white text-xs sm:text-sm font-semibold shadow-xl">
+    ¡Cambios aplicados! ✨
+  </div>
+
+  <script>
+    /* Datos para la galería Polaroid con las 7 fotos reales (sin emojis) */
+    const polaroidMemories = [
+      {
+        src: "WhatsApp Image 2026-12-17 at 4.32.50 PM.jpeg",
+        title: "01 · Dúo en el salón",
+        gradient: "from-pink-200 via-rose-100 to-purple-200",
+        rotate: "-rotate-2",
+        secret: "Ese clásico momento en clase donde no sabíamos si posar serios o reírnos. Nunca cambies esa energía."
+      },
+      {
+        src: "WhatsApp Image 2026-12-17 at 4.32.13 PM.jpeg",
+        title: "02 · Caras raras",
+        gradient: "from-purple-200 via-fuchsia-100 to-pink-200",
+        rotate: "rotate-2",
+        secret: "Definitivamente somos incapaces de tomarnos una foto normal juntos, y la verdad así son las mejores."
+      },
+      {
+        src: "WhatsApp Image 2026-12-17 at 4.31.54 PM.jpeg",
+        title: "03 · En la cancha",
+        gradient: "from-sky-200 via-indigo-100 to-purple-200",
+        rotate: "-rotate-1",
+        secret: "Tardes en el patio del cole viendo a todos jugar mientras nosotros aprovechábamos para la foto."
+      },
+      {
+        src: "WhatsApp Image 2026-12-17 at 4.30.49 PM.jpeg",
+        title: "04 · Fondo verde",
+        gradient: "from-emerald-200 via-teal-100 to-purple-200",
+        rotate: "rotate-3",
+        secret: "Una de las fotos más random y divertidas que tenemos, con tú en primer plano y yo atrás."
+      },
+      {
+        src: "WhatsApp Image 2026-12-17 at 4.29.34 PM.jpeg",
+        title: "05 · Clase de música",
+        gradient: "from-rose-200 via-pink-100 to-violet-200",
+        rotate: "-rotate-2",
+        secret: "Entre la pizarra con las notas y las miradas de reojo, siempre terminamos pasando un buen rato."
+      },
+      {
+        src: "WhatsApp Image 2026-12-17 at 4.29.14 PM.jpeg",
+        title: "06 · Full risas",
+        gradient: "from-amber-200 via-rose-100 to-pink-200",
+        rotate: "rotate-1",
+        secret: "No importa la hora ni el curso, contigo siempre hay un motivo para hacer muecas y reírse."
+      },
+      {
+        src: "WhatsApp Image 2026-12-17 at 4.28.24 PM (1).jpeg",
+        title: "07 · Nuestro clásico",
+        gradient: "from-violet-200 via-purple-100 to-amber-100",
+        rotate: "-rotate-1",
+        secret: "De nuestras mejores fotos juntos. Gracias por ser mi mejor amiga y estar siempre ahí."
+      }
+    ];
+
+    /* Manejo de respaldo elegante si una imagen no carga */
+    function handleImageError(img) {
+      img.classList.add('hidden');
+      const fallback = img.nextElementSibling;
+      if (fallback) {
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
+    }
+
+    /* Renderizar Polaroids */
+    function renderPolaroids() {
+      const grid = document.getElementById('polaroidGrid');
+      grid.innerHTML = polaroidMemories
+        .map(
+          (item, index) => `
+          <div
+            onclick="openPolaroidModal(${index})"
+            class="polaroid ${item.rotate} bg-white p-3.5 pb-5 rounded-xl shadow-xl cursor-pointer flex flex-col justify-between ${index === 6 ? 'lg:col-start-2' : ''}"
+          >
+            <div class="w-full aspect-[4/5] rounded-lg bg-gradient-to-br ${item.gradient} shadow-inner mb-3.5 relative overflow-hidden">
+              <img
+                src="${item.src}"
+                alt="${item.title}"
+                onerror="handleImageError(this)"
+                class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+              />
+              <div class="hidden absolute inset-0 flex-col items-center justify-center text-center p-4 bg-gradient-to-br ${item.gradient}">
+                <span class="font-serif text-lg font-semibold text-slate-700/80">${item.title}</span>
+                <span class="text-[11px] text-slate-600/75 mt-1">Vista previa de imagen no disponible</span>
+              </div>
+              <span class="absolute bottom-2.5 right-2.5 text-[10px] font-semibold tracking-wide bg-white/85 backdrop-blur-sm text-slate-700 px-2.5 py-0.5 rounded-full shadow-sm">
+                Ver recuerdo
+              </span>
+            </div>
+            <div class="text-center">
+              <h3 class="font-serif font-semibold text-base sm:text-lg text-slate-800 tracking-wide">${item.title}</h3>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    /* Crear globos flotantes */
+    function createBalloons() {
+      const container = document.getElementById('balloonContainer');
+      const colors = ['#f472b6', '#c084fc', '#fbbf24', '#fb7185', '#a78bfa'];
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        const size = 40 + Math.random() * 35;
+        b.style.width = `${size}px`;
+        b.style.height = `${size * 1.2}px`;
+        b.style.left = `${Math.random() * 95}%`;
+        b.style.background = colors[i % colors.length];
+        b.style.animationDuration = `${12 + Math.random() * 12}s`;
+        b.style.animationDelay = `${Math.random() * 10}s`;
+        container.appendChild(b);
+      }
+    }
+
+    /* Confeti festivo */
+    function launchBigConfetti() {
+      if (typeof confetti !== 'function') return;
+      const colors = ['#ec4899', '#a855f7', '#fbbf24', '#ffffff', '#fb7185'];
+      confetti({
+        particleCount: 110,
+        spread: 85,
+        origin: { y: 0.6 },
+        colors,
+      });
+      setTimeout(() => {
+        confetti({
+          particleCount: 60,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors,
+        });
+        confetti({
+          particleCount: 60,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors,
+        });
+      }, 220);
+    }
+
+    /* Modal Polaroid */
+    function openPolaroidModal(index) {
+      const item = polaroidMemories[index];
+      const modal = document.getElementById('polaroidModal');
+      const art = document.getElementById('modalPolaroidArt');
+      art.className = `w-full h-72 sm:h-80 rounded-2xl overflow-hidden mb-4 shadow-inner relative flex items-center justify-center bg-gradient-to-br ${item.gradient}`;
+      art.innerHTML = `
+        <img
+          src="${item.src}"
+          alt="${item.title}"
+          onerror="handleImageError(this)"
+          class="w-full h-full object-cover object-top"
+        />
+        <div class="hidden absolute inset-0 flex-col items-center justify-center text-center p-5 bg-gradient-to-br ${item.gradient}">
+          <span class="font-serif text-xl font-semibold text-slate-700/85">${item.title}</span>
+          <span class="text-xs text-slate-600/80 mt-1.5">Vista previa de imagen no disponible</span>
+        </div>
+      `;
+      document.getElementById('modalPolaroidTitle').textContent = item.title;
+      document.getElementById('modalPolaroidSecret').textContent = item.secret;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePolaroidModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('polaroidModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* Sobre interactivo */
+    function toggleEnvelope() {
+      const env = document.getElementById('envelope');
+      const hint = document.getElementById('envelopeHint');
+      const isOpen = env.classList.toggle('open');
+      hint.style.opacity = isOpen ? '0' : '1';
+      if (isOpen) {
+        confetti({
+          particleCount: 45,
+          spread: 60,
+          origin: { y: 0.7 },
+          colors: ['#f472b6', '#c084fc', '#fbbf24'],
+        });
+      }
+    }
+
+    /* Velitas del pastel */
+    let blownCount = 0;
+    function blowCandle(btn) {
+      if (btn.classList.contains('candle-off')) return;
+      btn.classList.add('candle-off');
+      const smoke = btn.querySelector('.smoke');
+      smoke.classList.add('puff');
+      blownCount++;
+
+      const total = document.querySelectorAll('#candlesContainer .candle').length;
+      if (blownCount === total) {
+        document.getElementById('cakeStatus').innerHTML =
+          '<span class="font-bold text-pink-600">🎉 ¡Deseo pedido! ¡Que se cumpla absolutamente todo! ✨</span>';
+        document.getElementById('relightBtn').classList.remove('hidden');
+        launchBigConfetti();
+      } else {
+        document.getElementById('cakeStatus').textContent =
+          `¡Muy bien! Faltan ${total - blownCount} velita(s) por apagar 💨`;
+      }
+    }
+
+    function relightCandles() {
+      blownCount = 0;
+      document.querySelectorAll('#candlesContainer .candle').forEach((c) => {
+        c.classList.remove('candle-off');
+        const smoke = c.querySelector('.smoke');
+        smoke.classList.remove('puff');
+      });
+      document.getElementById('cakeStatus').textContent =
+        'Haz clic en cada velita encendida para apagarla y pedir tu deseo ✨';
+      document.getElementById('relightBtn').classList.add('hidden');
+    }
+
+    /* Música sintetizada de Cumpleaños con Tone.js */
+    let isPlayingMusic = false;
+    let musicLoop = null;
+    async function toggleMusic() {
+      const btn = document.getElementById('musicBtn');
+      try {
+        if (!isPlayingMusic) {
+          await Tone.start();
+          const synth = new Tone.Synth({
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.05, decay: 0.2, sustain: 0.2, release: 0.8 },
+          }).toDestination();
+          synth.volume.value = -8;
+
+          const notes = [
+            { note: 'C4', dur: '8n', time: 0 },
+            { note: 'C4', dur: '8n', time: 0.3 },
+            { note: 'D4', dur: '4n', time: 0.6 },
+            { note: 'C4', dur: '4n', time: 1.1 },
+            { note: 'F4', dur: '4n', time: 1.6 },
+            { note: 'E4', dur: '2n', time: 2.1 },
+
+            { note: 'C4', dur: '8n', time: 3.1 },
+            { note: 'C4', dur: '8n', time: 3.4 },
+            { note: 'D4', dur: '4n', time: 3.7 },
+            { note: 'C4', dur: '4n', time: 4.2 },
+            { note: 'G4', dur: '4n', time: 4.7 },
+            { note: 'F4', dur: '2n', time: 5.2 },
+
+            { note: 'C4', dur: '8n', time: 6.2 },
+            { note: 'C4', dur: '8n', time: 6.5 },
+            { note: 'C5', dur: '4n', time: 6.8 },
+            { note: 'A4', dur: '4n', time: 7.3 },
+            { note: 'F4', dur: '4n', time: 7.8 },
+            { note: 'E4', dur: '4n', time: 8.3 },
+            { note: 'D4', dur: '2n', time: 8.8 },
+          ];
+
+          const playMelody = () => {
+            const now = Tone.now();
+            notes.forEach((n) => synth.triggerAttackRelease(n.note, n.dur, now + n.time));
+          };
+
+          playMelody();
+          musicLoop = setInterval(playMelody, 10200);
+          isPlayingMusic = true;
+          btn.textContent = '⏸️';
+          showToast('🎶 Melodía de cumpleaños activada');
+        } else {
+          clearInterval(musicLoop);
+          isPlayingMusic = false;
+          btn.textContent = '🎵';
+          showToast('🔇 Música en pausa');
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    /* Personalización en vivo */
+    function openCustomizeModal() {
+      const modal = document.getElementById('customizeModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomizeModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('customizeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveCustomizations() {
+      const name = document.getElementById('inputName').value.trim() || 'Mejor Amiga';
+      const mainMsg = document.getElementById('inputMainMsg').value.trim();
+      const letter = document.getElementById('inputLetter').value.trim();
+      const sender = document.getElementById('inputSender').value.trim() || 'Tu mejor amig@ ✨';
+
+      document.getElementById('heroFriendName').textContent = name;
+      document.querySelectorAll('.friend-name-inline').forEach((el) => (el.textContent = name));
+      if (mainMsg) document.getElementById('mainCelebrationMsg').textContent = mainMsg;
+      if (letter) document.getElementById('letterBody').textContent = letter;
+      document.getElementById('letterSender').textContent = sender;
+      const footerSender = document.getElementById('footerSender');
+      if (footerSender) footerSender.textContent = sender.replace(/[✨💖]/g, '').trim() || sender;
+
+      closeCustomizeModal();
+      launchBigConfetti();
+      showToast('✨ ¡Página personalizada con éxito!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    /* Inicialización */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPolaroids();
+      createBalloons();
+      setTimeout(launchBigConfetti, 600);
+    });
+  </script>
+</body>
+</html>
